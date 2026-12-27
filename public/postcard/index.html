@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family Postcard — tiny free family chat for far-apart families | FreeForYall</title>
+<meta name="description" content="Free tiny-bandwidth family messaging: create a chat, send one link, text and small photos phone-to-phone, end-to-end encrypted. Built for families separated by distance, calling cards and internet cafes. No account.">
+<meta name="theme-color" content="#0b5563">
+<link rel="canonical" href="https://freeforyall.org/postcard/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="FreeForYall">
+<meta property="og:title" content="Family Postcard — free family chat, tiny bandwidth">
+<meta property="og:description" content="One link, no account: encrypted text and small photos for families far apart. Works on slow internet.">
+<meta property="og:url" content="https://freeforyall.org/postcard/">
+<link rel="icon" href="/assets/freeforyall-profile.png">
+<link rel="stylesheet" href="/assets/style.css?v=20261220s">
+<style>
+.chatlog{display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow-y:auto;padding:6px 2px}
+.msg{max-width:82%;padding:10px 14px;border-radius:16px;background:#eef6f7;align-self:flex-start;word-wrap:break-word}
+.msg.mine{align-self:flex-end;background:#ffe9d6}
+.msg .who{font-size:13px;color:var(--muted);font-weight:700}
+.msg img{max-width:100%;border-radius:10px;display:block;margin-top:4px}
+.msg .meta{font-size:12px;color:var(--muted);margin-top:3px}
+.presence{font-weight:800}
+input[type=text],textarea{width:100%;box-sizing:border-box;font-size:17px;padding:12px;border:2px solid var(--line);border-radius:12px;margin:6px 0}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.hidden{display:none}
+.warn{background:#fff4e0;border:2px solid #f0c27a;border-radius:14px;padding:12px 16px}
+</style>
+</head><body>
+<div class="wrap">
+<header class="top"><img src="/assets/freeforyall-profile.png" alt="FreeForYall logo">
+<div class="brand">FreeForYall<small>free helpful apps, for y'all</small></div></header>
+
+<section class="hero"><div style="font-size:52px" aria-hidden="true">💌</div>
+<h1>Family<br><span class="hl">Postcard</span></h1>
+<p class="lead">Tiny free family chat for far-apart families. One link, no account — encrypted text and small photos that work on slow internet, internet-cafe computers, and old phones.</p></section>
+
+<section class="card"><h2>💛 Why I built this — Papa Sapa</h2>
+<p>My dad and my sister live in Ashgabat, far from my family in Texas. Internet there is limited, video apps are blocked, and our calls run on prepaid calling cards that cost real money. So I built the smallest, simplest way for a family to stay in touch: open one link, type, send. A whole conversation here is smaller than one photo on other apps. If your family is separated by distance, borders, or expensive data — this is for you too, free.</p></section>
+
+<section class="card" id="start-card"><h2>✉️ Start or join a family chat</h2>
+<label>Your name (only shown to your family, stays on this device)
+<input type="text" id="my-name" maxlength="30" placeholder="e.g. Papa, Lera, Dad"></label>
+<div class="btnrow"><button class="btn orange" id="btn-create" type="button">💌 Create a new family chat</button></div>
+<p class="hint">…or join with the code and key your family sent you:</p>
+<textarea id="join-text" rows="2" placeholder="Paste the code and key here, e.g. ABCD2345 xxxxx…"></textarea>
+<div class="btnrow"><button class="btn" id="btn-join" type="button">Join chat</button></div>
+<p class="hint" id="start-status" role="status"></p></section>
+
+<section class="card hidden" id="chat-card"><h2>💌 Your family chat</h2>
+<p class="presence" id="presence" role="status">Connecting…</p>
+<p class="hint">Send this link to your family. <strong>The link is the key</strong> — anyone with it can read and write in this chat, so share it only with family, the way you'd share a house key.</p>
+<input type="text" id="share-link" readonly aria-label="Family chat link">
+<div class="btnrow">
+<button class="btn orange" id="btn-copy-link" type="button">📋 Copy link</button>
+<button class="btn ghost" id="btn-copy-join" type="button">🔑 Copy code + key (read over a call)</button>
+<button class="btn ghost" id="btn-share" type="button">📣 Share…</button></div>
+<div class="chatlog" id="chatlog" aria-live="polite"></div>
+<textarea id="msg-text" rows="2" maxlength="4000" placeholder="Type a message…"></textarea>
+<div class="btnrow">
+<button class="btn orange" id="btn-send" type="button">Send ✉️</button>
+<label class="btn ghost" for="photo-file" style="cursor:pointer">📷 Send a small photo</label>
+<input type="file" id="photo-file" accept="image/*" class="hidden">
+</div>
+<p class="hint" id="photo-status" role="status"></p>
+<p class="hint" id="chat-status" role="status"></p>
+<details><summary><strong>Chat settings &amp; safety</strong></summary>
+<p class="hint">Messages waiting in the mailbox expire after <strong>7 days</strong> and are deleted when picked up. Your chat history lives only on this device.</p>
+<div class="btnrow">
+<button class="btn ghost" id="btn-block" type="button">🚫 Block other sender on this device</button>
+<button class="btn ghost" id="btn-leave" type="button">👋 Leave chat (this device)</button>
+<button class="btn ghost" id="btn-wipe" type="button">🗑️ Delete waiting messages for everyone</button>
+</div>
+<p class="hint">Something wrong? Use the feedback box at the top of this page to report it to Papa Sapa. There is no public directory — nobody can find your chat without your link.</p>
+</details></section>
+
+<section class="card"><h2>🔒 How the privacy works, plain talk</h2>
+<ul class="tight">
+<li>Your messages are <strong>scrambled (end-to-end encrypted) on your phone</strong> before they leave it. The key is inside your link, after the <code>#</code> — browsers never send that part to our server.</li>
+<li>When family is online at the same time, messages can go <strong>directly phone-to-phone</strong> (live mode).</li>
+<li>When they're not, the scrambled message waits in a tiny <strong>mailbox for up to 7 days</strong>, then it's deleted — sooner when they pick it up. We can see a scrambled blob and a hashed room number. We cannot read it, and we don't know your names.</li>
+<li>No account, no phone number, no email. Photos are shrunk on your phone first (about 110 KB or less) so they cost very little data.</li>
+<li>Honest limit: some networks block direct phone-to-phone links — then the mailbox carries everything, a little slower. Video calls are not here yet; text and photos first, done right.</li>
+</ul></section>
+
+<section class="card"><h2>🛠️ Host your own free</h2>
+<p>Family Postcard is open source. Any family, school, church, or community can run their own copy free on Cloudflare's free tier — your own mailbox, your own rules. Code and step-by-step guide:</p>
+<p><a href="https://github.com/sapagurbanov-ops/family-postcard" rel="noopener" target="_blank"><strong>🐙 github.com/sapagurbanov-ops/family-postcard</strong></a></p>
+<h3>📣 Share with friends &amp; family</h3>
+<p>Know a family separated by distance or expensive data? Send them this page. If it helped you, please rate it with the stars at the top. ⭐</p>
+<div class="btnrow"><button class="btn orange" id="btn-share-page" type="button">📣 Share Family Postcard</button></div></section>
+
+<footer class="site-footer compact">
+<div class="footer-person"><img src="/assets/papa-sapa.jpg" alt="Papa Sapa" width="56" height="56" loading="lazy"><div class="who">Papa Sapa</div></div>
+<div><p>I make these free tools for people, but domains and hosting come out of my pocket. If this helped your family stay close, support keeps me building more FreeForYall apps. Thank you.</p>
+<nav><a href="https://freeforyall.org/">FreeForYall</a>
+<a href="https://github.com/sapagurbanov-ops" rel="noopener" target="_blank">GitHub</a>
+<a href="mailto:hello@freeforyall.org">hello@freeforyall.org</a></nav>
+<a class="btn orange" href="https://ko-fi.com/freeforyall" rel="noopener" target="_blank">Tip on Ko-fi</a>
+<a class="btn ghost" href="https://buymeacoffee.com/freeforyall" rel="noopener" target="_blank">Buy me a coffee</a>
+<div class="fine">FreeForYall · Voluntary, not tax-deductible, free either way.</div>
+</div></footer>
+</div>
+<script type="module" src="/postcard/app.js?v=20261221pc1"></script>
+<script src="/assets/feedback.js?v=20261221fb" data-tool="postcard" defer></script>
+</body></html>
